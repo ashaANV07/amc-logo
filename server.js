@@ -23,6 +23,11 @@ const IMAGE_CONFIG = {
     route: "/bank-images",
     extensions: [".svg", ".webp", ".jpeg", ".jpg"],
   },
+  usLogos: {
+    dir: path.join(__dirname, "us-logos"),
+    route: "/us-logos",
+    extensions: [".svg"],
+  },
 };
 
 const app = express();
@@ -90,17 +95,25 @@ app.get("/", (req, res) => {
     IMAGE_CONFIG.bank.extensions,
     `${base}${IMAGE_CONFIG.bank.route}/`
   );
+  const usLogos = listImages(
+    IMAGE_CONFIG.usLogos.dir,
+    IMAGE_CONFIG.usLogos.extensions,
+    `${base}${IMAGE_CONFIG.usLogos.route}/`
+  );
 
   res.json({
-    message: "AMC and Bank Logo Static Image Server",
+    message: "AMC, Bank, and US Logo Static Image Server",
     total: {
       amcImages: amcImages.length,
       bankImages: bankImages.length,
+      usLogos: usLogos.length,
     },
     amcBaseUrl: `${base}${IMAGE_CONFIG.amc.route}/`,
     amcImages,
     bankBaseUrl: `${base}${IMAGE_CONFIG.bank.route}/`,
     bankImages,
+    usLogosBaseUrl: `${base}${IMAGE_CONFIG.usLogos.route}/`,
+    usLogos,
   });
 });
 
@@ -128,11 +141,12 @@ app.use((req, res) => {
 // Start server
 app.listen(PORT, HOST, () => {
   console.log("===========================================");
-  console.log(`  AMC and Bank Logo Server`);
+  console.log(`  AMC, Bank, and US Logo Server`);
   console.log(`  Listening on ${HOST}:${PORT}`);
   console.log(`  Base URL : http://localhost:${PORT}`);
   console.log(`  AMC      : http://localhost:${PORT}/images/<file>`);
   console.log(`  Bank     : http://localhost:${PORT}/bank-images/<file>`);
+  console.log(`  US Logos : http://localhost:${PORT}/us-logos/<file>`);
   console.log(`  List     : http://localhost:${PORT}/`);
   console.log("===========================================");
 });
